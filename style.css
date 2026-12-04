@@ -1,6 +1,467 @@
 
 /* =========================================
    THE NURSING NOOK
+   Version 1.0 - Website Design
+   ========================================= */
+
+
+/* COLOR PALETTE */
+
+:root {
+    --ink: #60434f;
+    --muted: #806b73;
+    --rose: #965c75;
+    --paper: #fcf8f4;
+    --line: #e8dcd8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.55 system-ui, sans-serif;
+}
+
+
+/* SIDEBAR */
+
+aside {
+    position: fixed;
+    width: 240px;
+    inset: 0 auto 0 0;
+    background: #fffdfb;
+    border-right: 1px solid var(--line);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    font: bold 25px Georgia, serif;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.brand small,
+.eyebrow,
+header span {
+    display: block;
+    font: 600 11px/1.5 system-ui;
+    letter-spacing: 1.7px;
+    color: var(--rose);
+}
+
+nav {
+    display: grid;
+    gap: 6px;
+    margin-top: 38px;
+}
+
+nav a {
+    padding: 12px;
+    border-radius: 12px;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a.active {
+    background: #f1dfe5;
+    color: #743d55;
+}
+
+.aside-note {
+    margin-top: auto;
+    font: italic 15px Georgia;
+    color: var(--muted);
+}
+
+
+/* MAIN WEBSITE LAYOUT */
+
+main {
+    margin-left: 240px;
+    max-width: 1600px;
+    padding: 24px 38px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    gap: 12px;
+}
+
+
+/* BUTTONS */
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button,
+.primary {
+    cursor: pointer;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 16px;
+    background: #f0e2e7;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+button:hover,
+.primary:hover {
+    filter: brightness(.95);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #965c75;
+    outline-offset: 3px;
+}
+
+.primary {
+    display: inline-block;
+    background: var(--rose);
+    color: white;
+}
+
+
+/* WELCOME BANNER */
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #f2dfe6,
+        #f7e9e4
+    );
+    border-radius: 25px;
+    padding: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.hero svg {
+    width: 30%;
+    min-width: 110px;
+}
+
+.hero p {
+    max-width: 530px;
+}
+
+
+/* HEADINGS AND TYPOGRAPHY */
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, serif;
+    line-height: 1.15;
+    margin: 0 0 12px;
+}
+
+h1 {
+    font-size: clamp(30px, 4vw, 52px);
+    font-weight: normal;
+}
+
+h2 {
+    font-size: 25px;
+}
+
+h3 {
+    font-size: 21px;
+}
+
+
+/* STUDENT STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 20px 0 32px;
+}
+
+.stat,
+.panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.stat strong {
+    display: block;
+    font: 26px Georgia;
+}
+
+.muted,
+.stat small {
+    color: var(--muted);
+}
+
+
+/* CAMPUS DASHBOARD */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 24px;
+}
+
+.rooms {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+
+/* INTERACTIVE CAMPUS ROOMS */
+
+.room {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    border-radius: 18px;
+    padding: 22px;
+    min-height: 158px;
+    transition:
+        transform .2s,
+        box-shadow .2s;
+}
+
+.room:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #60434f18;
+}
+
+.room .symbol {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.room small {
+    display: block;
+    color: #67545e;
+}
+
+
+/* DAILY GOALS AND CHALLENGE PANELS */
+
+.sidecards {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+}
+
+.challenge {
+    background: #f5ecdf;
+}
+
+
+/* DAILY CHALLENGE ANSWERS */
+
+.answer {
+    display: block;
+    text-align: left;
+    width: 100%;
+    background: #fffaf5;
+    margin-top: 8px;
+    border: 1px solid #e4d6c6;
+}
+
+.answer.correct {
+    background: #dce9d5;
+}
+
+.answer.wrong {
+    background: #f2d7d9;
+}
+
+
+/* STUDY GOAL CHECKLIST */
+
+.goal {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+}
+
+.goal input {
+    accent-color: var(--rose);
+    width: 18px;
+    height: 18px;
+}
+
+.goal:has(input:checked) span {
+    text-decoration: line-through;
+}
+
+
+/* PROGRESS BAR */
+
+progress {
+    width: 100%;
+    height: 10px;
+    accent-color: var(--rose);
+}
+
+
+/* FOOTER */
+
+footer {
+    margin-top: 35px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* INDIVIDUAL CAMPUS PAGES */
+
+.roompage {
+    max-width: 850px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.features article {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 20px;
+    border-radius: 16px;
+}
+
+
+/* PERSONAL STUDY NOOK */
+
+.field {
+    display: block;
+    margin: 15px 0;
+}
+
+.field input,
+.field textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+}
+
+
+/* TABLET RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .sidecards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+
+    aside {
+        position: static;
+        width: auto;
+        padding: 16px;
+        border-right: 0;
+    }
+
+    nav {
+        display: flex;
+        overflow: auto;
+        margin-top: 15px;
+    }
+
+    nav a {
+        white-space: nowrap;
+    }
+
+    .aside-note {
+        display: none;
+    }
+
+    main {
+        margin: 0;
+        padding: 16px;
+    }
+
+    .hero {
+        padding: 22px;
+    }
+
+    .hero svg {
+        width: 25%;
+    }
+
+    .sidecards {
+        grid-template-columns: 1fr;
+    }
+
+    .stat {
+        padding: 12px;
+    }
+
+    .stat strong {
+        font-size: 19px;
+    }
+
+    .room {
+        padding: 16px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
+
+}
+
+
+/* =========================================
+   THE NURSING NOOK
    Version 1.1 - Personal Notebook Design
    ========================================= */
 
