@@ -763,3 +763,23 @@ setInterval(() => {
 window.addEventListener('hashchange', render);
 
 render();
+return;
+
+    }
+
+
+    /* KEEP ALL OTHER CAMPUS ROOMS WORKING */
+
+    originalRender();
+
+};
+
+
+/* CONNECT THE NEW NAVIGATION SYSTEM */
+
+window.addEventListener('hashchange', render);
+
+
+/* ACTIVATE THE NOTEBOOK UPDATE */
+
+render();
