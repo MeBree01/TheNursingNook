@@ -763,23 +763,57 @@ setInterval(() => {
 window.addEventListener('hashchange', render);
 
 render();
-return;
 
-    }
+/* V1.1 - Notebook Navigation Update */
 
+const originalRender = render;
 
-    /* KEEP ALL OTHER CAMPUS ROOMS WORKING */
-
-    originalRender();
-
+document.querySelector('#profile').onclick = () => {
+    location.hash = 'mynook';
 };
 
+window.removeEventListener('hashchange', originalRender);
 
-/* CONNECT THE NEW NAVIGATION SYSTEM */
+render = function () {
+    const route = location.hash.slice(1) || 'home';
+
+    if (route === 'profile' || route.startsWith('profile/')) {
+        const entryID = route.startsWith('profile/')
+            ? route.slice('profile/'.length)
+            : null;
+
+        nav.querySelectorAll('a').forEach(a => {
+            const active = a.hash === '#profile';
+            a.classList.toggle('active', active);
+
+            if (active) {
+                a.setAttribute('aria-current', 'page');
+            } else {
+                a.removeAttribute('aria-current');
+            }
+        });
+
+        NookNotebook.editor(app, entryID);
+        window.scrollTo(0, 0);
+        return;
+    }
+
+    if (route === 'mynook') {
+        nav.querySelectorAll('a').forEach(a => {
+            a.classList.remove('active');
+            a.removeAttribute('aria-current');
+        });
+
+        NookNotebook.library(app, state);
+        window.scrollTo(0, 0);
+        return;
+    }
+
+    originalRender();
+};
 
 window.addEventListener('hashchange', render);
 
-
-/* ACTIVATE THE NOTEBOOK UPDATE */
-
 render();
+
+/* END OF NOTEBOOK UPDATE */
